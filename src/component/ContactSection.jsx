@@ -247,9 +247,7 @@ const ContactSection = () => {
 
     try {
 
-      const apiUrl = (
-        import.meta.env.VITE_API_URL || ''
-      ).replace(/\/+$/, '');
+      const apiUrl = "https://mailer-delta-seven.vercel.app";
 
       const response = await fetch(
         `${apiUrl}/api/send-mail`,
