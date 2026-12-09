@@ -26,61 +26,61 @@ export const EXPERIENCE = [
     company: 'Zidio Development',
     period: 'Oct 2025 – Nov 2025',
     location: 'Remote',
-    stack: ['Java', 'Spring Boot', 'Spring Cloud', 'SQL Optimization', 'Microservices'],
-    responsibilities: [
-      'Architected and developed microservices using Spring Boot and Spring Cloud.',
-      'Led migration from monolithic to microservices architecture, reducing deployment time by 70%.',
-      'Optimized database queries, resulting in a 40% performance improvement.',
-    ],
+    stack: ['Java', 'Spring Boot', 'Spring Cloud', 'SQL Optimization'],
+    responsibilities: [],
   },
 ];
 
 export const PROJECTS = [
   {
     title: 'Enterprise E-Commerce Platform',
-    category: 'Java & Spring',
+    categories: ['Java & Spring', 'Backend', 'Full-Stack'],
     featured: true,
     description:
-      'Microservices-based e-commerce platform built using Spring Boot and Apache Kafka for scalable, decoupled service communication and high-throughput data handling.',
-    tech: ['Java 17', 'Spring Boot', 'Apache Kafka', 'PostgreSQL', 'Redis', 'Docker'],
+      'A scalable e-commerce platform built using Spring Boot, featuring robust REST APIs, efficient order processing, product and inventory management, secure authentication, and optimized database operations.',
+    tech: [
+      'Java 17',
+      'Spring Boot',
+      'PostgreSQL',
+      'Redis',
+      'Docker',
+      'REST APIs',
+    ],
     github: 'https://github.com/pratikdholakiya0/e-commerce-store',
   },
   {
     title: 'JobStream – Scalable Job Portal',
-    category: 'Java & Spring',
+    categories: ['Java & Spring', 'Backend', 'Full-Stack'],
     featured: true,
     description:
-      'Microservices-based job portal supporting job postings, candidate profiles, resume uploads, and real-time application notifications using event-driven architecture.',
-    tech: ['Java', 'Spring Boot', 'Spring WebFlux', 'MongoDB', 'Apache Kafka', 'React'],
+      'A scalable job portal built using Spring Boot and React, featuring job postings, candidate profiles, resume uploads, application tracking, and real-time notifications through efficient REST APIs and secure authentication.',
+    tech: [
+      'Java',
+      'Spring Boot',
+      'MongoDB',
+      'React',
+      'REST APIs',
+    ],
     github: 'https://github.com/pratikdholakiya0/JobPortalBackend',
   },
   {
-    title: 'AI-Based Student Performance Evaluation System',
-    category: 'AI / ML',
-    featured: false,
+    title: 'Online Compiler',
+    categories: ['Java & Spring', 'Backend', 'Full-Stack'],
+    featured: true,
     description:
-      'Intelligent academic analytics platform that evaluates student performance using machine learning models, combining a Spring Boot backend with FastAPI ML endpoints for predictive scoring and recommendations.',
-    tech: ['Java 21', 'Spring Boot', 'FastAPI', 'Python ML', 'MySQL', 'REST APIs'],
-    github: 'https://github.com/code-cosmos-tech/student-performance-evaluation-system',
-  },
-  {
-    title: 'Campus Care: Student Wellness Platform',
-    category: 'Full-Stack',
-    featured: false,
-    description:
-      'Full-stack MERN healthcare and academic support platform streamlining counseling appointment scheduling, featuring JWT authentication, emergency admin alerts via Nodemailer, and a wellness resource toolkit.',
-    tech: ['MongoDB', 'Express.js', 'React (Vite)', 'Node.js', 'Framer Motion', 'JWT', 'Nodemailer'],
-    github: 'https://github.com/code-cosmos-tech/campuscare',
-  },
-  {
-    title: 'AgroCare AI: Yield Prediction Platform',
-    category: 'AI / ML',
-    featured: false,
-    description:
-      'AI-driven agricultural analytics platform built for farmers and FPOs to predict crop yields and deliver actionable soil health recommendations to maximize agricultural productivity.',
-    tech: ['Python ML', 'FastAPI', 'React', 'Scikit-Learn', 'Pandas', 'PostgreSQL'],
-    github: 'https://github.com/code-cosmos-tech/agrocare-ai',
-    demo: 'https://agro-care-ai.vercel.app/',
+      'A browser-based code compilation and execution platform supporting multiple programming languages, featuring isolated Docker-based execution environments, resource management, and real-time output. Deployed on AWS EC2 with Nginx reverse proxy and HTTPS.',
+    tech: [
+      'Java',
+      'Spring Boot',
+      'React',
+      'Docker',
+      'AWS EC2',
+      'Nginx',
+      'Linux',
+      'REST APIs',
+    ],
+    github: '',
+    demo: '',
   },
 ];
 
@@ -91,7 +91,7 @@ export const SKILLS = [
   },
   {
     category: 'Spring Ecosystem',
-    items: ['Spring Boot', 'Spring MVC', 'Spring Security', 'Spring Data JPA', 'Spring WebFlux', 'Hibernate', 'Spring Cloud'],
+    items: ['Spring Boot', 'Spring MVC', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'Spring Cloud'],
   },
   {
     category: 'Databases & Cache',
@@ -161,7 +161,7 @@ export const CODE_SNIPPETS = [
     id: 'jobstream',
     filename: 'ApplicationStreamHandler.java',
     path: 'job-portal > reactive > ApplicationStreamHandler.java',
-    language: 'Java · Spring WebFlux',
+    language: 'Java · SpringBoot',
     projectTitle: 'JobStream – Scalable Job Portal',
     autocomplete: {
       keyword: 'Flux<Notification>',
@@ -211,30 +211,24 @@ export const ASK_PRATIK_PRESETS = [
     tag: '@Zidio',
     question: 'What did Pratik achieve at Zidio Development?',
     answer:
-      'As a Java Developer Intern (Oct–Nov 2025), Pratik architected Spring Boot & Spring Cloud microservices, led a monolith-to-microservices migration that cut deployment time by 70%, and optimized SQL queries for a 40% performance gain.',
+      'As a Java Developer Intern, Pratik developed scalable backend applications using Java and Spring Boot, streamlined deployment workflows, designed REST APIs, and optimized SQL queries to improve database performance and application efficiency.',
   },
   {
     tag: '@E-Commerce',
     question: 'How is the Enterprise E-Commerce Platform built?',
     answer:
-      'Built on Java 17 and Spring Boot microservices communicating asynchronously via Apache Kafka, backed by PostgreSQL for transactional data, Redis for fast caching, and Docker for containerized deployment.',
+      'Built using Java 17 and Spring Boot, featuring RESTful APIs for seamless application communication, PostgreSQL for reliable transactional data management, Redis for high-performance caching, and Docker for containerized deployment.',
   },
   {
     tag: '@JobStream',
     question: 'Tell me about JobStream – Scalable Job Portal.',
     answer:
-      'An event-driven job portal using Java, Spring Boot, Spring WebFlux, MongoDB, Apache Kafka, and React to handle job postings, candidate profiles, resume uploads, and real-time application notifications.',
+      'A full-stack job portal built using Java, Spring Boot, MongoDB, and React, featuring efficient REST APIs, job postings, candidate profile management, resume uploads, application tracking, and real-time notifications.',
   },
   {
-    tag: '@CampusCare',
-    question: 'What powers Campus Care?',
+    tag: '@Compiler',
+    question: 'Tell me about the Online Compiler.',
     answer:
-      'A full-stack MERN wellness & academic support app (MongoDB, Express, React Vite, Node.js) with JWT auth, counseling appointment scheduling, Framer Motion UI, and emergency admin alerts via Nodemailer.',
-  },
-  {
-    tag: '@AgroCare',
-    question: 'Is AgroCare AI live to test?',
-    answer:
-      'Yes! AgroCare AI predicts crop yields using FastAPI, Scikit-Learn, Pandas, React, and PostgreSQL, and is deployed live at https://agro-care-ai.vercel.app/.',
+      'A browser-based code compilation and execution platform built using Java, Spring Boot, React, and Docker, featuring multi-language support, isolated code execution environments, resource management, and real-time output. Deployed on AWS EC2 with Nginx as a reverse proxy and HTTPS for secure communication.',
   },
 ];

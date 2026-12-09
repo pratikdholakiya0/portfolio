@@ -34,7 +34,7 @@ const InteractiveBentoSection = () => {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
 
   // Card 4: Project preview + feedback note
-  const [previewIdx, setPreviewIdx] = useState(4); // starts on AgroCare AI (has live demo)
+  const [previewIdx, setPreviewIdx] = useState(0);
   const [noteInput, setNoteInput] = useState('');
   const [noteSent, setNoteSent] = useState(false);
 
@@ -58,12 +58,10 @@ const InteractiveBentoSection = () => {
     } else if (q.includes('job') || q.includes('webflux')) {
       setSelectedPresetIdx(2);
       setCustomAnswer('');
-    } else if (q.includes('campus') || q.includes('mern')) {
+    } else if (q.includes('compiler') || q.includes('docker') || q.includes('aws') || q.includes('nginx') || q.includes('live')) {
       setSelectedPresetIdx(3);
       setCustomAnswer('');
-    } else if (q.includes('agro') || q.includes('ai') || q.includes('live')) {
-      setSelectedPresetIdx(4);
-      setCustomAnswer('');
+
     } else if (q.includes('edu') || q.includes('college') || q.includes('gpa') || q.includes('cgpa')) {
       setCustomAnswer(
         `${PROFILE.name} is pursuing a ${edu.degree} at ${edu.institution} (${edu.period}) with a ${edu.gpa} CGPA.`
@@ -72,7 +70,7 @@ const InteractiveBentoSection = () => {
       setCustomAnswer(`You can reach Pratik directly at ${PROFILE.email} or via LinkedIn.`);
     } else {
       setCustomAnswer(
-        `Pratik specializes in Java 17/21, Spring Boot, Apache Kafka, PostgreSQL, Redis, FastAPI, and React. Try clicking @Zidio, @E-Commerce, @JobStream, @CampusCare, or @AgroCare!`
+        `Pratik specializes in Java 17/21, Spring Boot, Apache Kafka, PostgreSQL, Redis, FastAPI, and React. Try clicking @Zidio, @E-Commerce, @JobStream, or @Compiler!`
       );
     }
     setPromptText('');
@@ -89,8 +87,8 @@ const InteractiveBentoSection = () => {
   };
 
   return (
-    <section id="explore" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5 bg-black">
-      <div className="max-w-7xl mx-auto">
+    <section id="explore" className="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 border-t border-white/5 bg-black">
+      <div className="w-full min-w-0 max-w-7xl mx-auto">
         <div className="mb-12">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs font-medium text-emerald-400 mb-4">
             01 // INTERACTIVE EXPLORER
@@ -103,12 +101,12 @@ const InteractiveBentoSection = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 min-w-0">
           {/* Card 1: Interactive Code Editor & Autocomplete */}
-          <div className="rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-5 sm:p-7 flex flex-col justify-between">
-            <div className="rounded-2xl border border-zinc-800 bg-black/95 overflow-hidden mb-6">
+          <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-3 sm:p-7 flex flex-col justify-between">
+            <div className="rounded-2xl border border-zinc-800 bg-black/95 min-w-0 overflow-hidden mb-4 sm:mb-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 px-4 py-2.5 bg-zinc-950">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex min-w-0 max-w-full items-center gap-1.5 overflow-x-auto">
                   {CODE_SNIPPETS.map((item, idx) => (
                     <button
                       key={item.id}
@@ -117,7 +115,7 @@ const InteractiveBentoSection = () => {
                         setSnippetIdx(idx);
                         setActiveSuggestionIdx(0);
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                      className={`inline-flex shrink-0 whitespace-nowrap min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] transition-colors ${
                         snippetIdx === idx
                           ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
                           : 'text-zinc-400 hover:text-white'
@@ -133,12 +131,12 @@ const InteractiveBentoSection = () => {
                 </span>
               </div>
 
-              <div className="p-4 font-mono text-xs leading-relaxed">
+              <div className="min-w-0 p-2.5 sm:p-4 font-mono text-xs leading-relaxed">
                 <div className="text-[11px] text-zinc-500 mb-2 truncate">{snippet.path}</div>
-                <div className="overflow-x-auto space-y-0.5 text-zinc-300">
+                <div className="min-w-0 max-w-full overflow-x-auto space-y-0.5 text-zinc-300">
                   {snippet.lines.map((line, i) => (
-                    <div key={i} className="flex gap-3 whitespace-pre">
-                      <span className="w-4 text-right text-zinc-600 select-none">{i + 1}</span>
+                    <div key={i} className="flex w-max min-w-full gap-3 whitespace-pre">
+                      <span className="w-4 shrink-0 text-right text-zinc-600 select-none">{i + 1}</span>
                       <span>{line}</span>
                     </div>
                   ))}
@@ -154,14 +152,14 @@ const InteractiveBentoSection = () => {
                       key={opt.label}
                       type="button"
                       onClick={() => setActiveSuggestionIdx(idx)}
-                      className={`w-full text-left flex flex-wrap items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[11px] transition-colors ${
+                      className={`w-full min-w-0 min-h-[44px] sm:min-h-0 text-left flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1 rounded-lg px-2.5 py-1.5 text-[11px] transition-colors ${
                         activeSuggestionIdx === idx
                           ? 'bg-sky-500/20 text-sky-200'
                           : 'text-zinc-300 hover:bg-white/5'
                       }`}
                     >
-                      <span className="truncate">{opt.label}</span>
-                      <span className="text-[10px] text-zinc-400 shrink-0">{opt.detail}</span>
+                      <span className="max-w-full break-all">{opt.label}</span>
+                      <span className="text-[10px] text-zinc-400 break-words">{opt.detail}</span>
                     </button>
                   ))}
                 </div>
@@ -171,14 +169,14 @@ const InteractiveBentoSection = () => {
             <div>
               <h3 className="text-xl font-bold text-white">Architecture &amp; Code</h3>
               <p className="text-sm sm:text-base text-zinc-400 mt-1.5">
-                Event-driven Java microservices with Spring Boot, Kafka, WebFlux, and FastAPI ML services.
+                Explore Java, Spring Boot, reactive APIs, and backend architecture examples.
               </p>
             </div>
           </div>
 
           {/* Card 2: Glowing Aura Interactive Q&A Prompt */}
-          <div className="rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-5 sm:p-7 flex flex-col justify-between">
-            <div className="relative rounded-2xl bg-black/70 border border-zinc-800/80 p-5 sm:p-6 mb-6 overflow-hidden">
+          <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-3 sm:p-7 flex flex-col justify-between">
+            <div className="relative rounded-2xl bg-black/70 border border-zinc-800/80 min-w-0 p-3 sm:p-6 mb-4 sm:mb-6 overflow-hidden">
               {/* Multi-color Antigravity-inspired aura glow */}
               <div
                 aria-hidden="true"
@@ -186,7 +184,7 @@ const InteractiveBentoSection = () => {
               />
 
               <div className="relative z-10 space-y-4">
-                <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Sparkles size={13} className="text-amber-400" />
                     <span>Ask Pratik&apos;s Portfolio</span>
@@ -207,12 +205,12 @@ const InteractiveBentoSection = () => {
                         onChange={(e) => setPromptText(e.target.value)}
                         placeholder="Ask anything, or click a @tag below..."
                         aria-label="Ask anything about Pratik"
-                        className="w-full bg-transparent text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                        className="w-full min-w-0 bg-transparent text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none"
                       />
                       <button
                         type="submit"
                         aria-label="Submit question"
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white hover:bg-sky-400 transition-colors"
+                        className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white hover:bg-sky-400 transition-colors"
                       >
                         <ArrowRight size={15} />
                       </button>
@@ -227,7 +225,7 @@ const InteractiveBentoSection = () => {
                             setSelectedPresetIdx(idx);
                             setCustomAnswer('');
                           }}
-                          className={`rounded-lg px-2 py-1 font-mono text-[11px] transition-colors ${
+                          className={`rounded-lg min-h-[44px] sm:min-h-0 px-2 py-1 font-mono text-[11px] transition-colors ${
                             !customAnswer && selectedPresetIdx === idx
                               ? 'bg-white text-black font-semibold'
                               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
@@ -261,8 +259,8 @@ const InteractiveBentoSection = () => {
           </div>
 
           {/* Card 3: Walkthrough Card (Experience, Highlights & Education) */}
-          <div className="rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-5 sm:p-7 flex flex-col justify-between">
-            <div className="rounded-2xl border border-zinc-800 bg-black/95 p-5 space-y-4 mb-6">
+          <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-3 sm:p-7 flex flex-col justify-between">
+            <div className="rounded-2xl border border-zinc-800 bg-black/95 min-w-0 p-3 sm:p-5 space-y-4 mb-4 sm:mb-6">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800/80">
                 <div className="font-mono text-xs text-zinc-400">
                   Walkthrough · <span className="text-emerald-400">{exp.company}</span>
@@ -313,7 +311,7 @@ const InteractiveBentoSection = () => {
               </div>
 
               {/* Metrics + Education Strip (responsive auto-fit so cards shift cleanly instead of squeezing) */}
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5 pt-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap-2.5 pt-2">
                 {PROFILE.highlights.map((item) => (
                   <div
                     key={item.label}
@@ -337,14 +335,14 @@ const InteractiveBentoSection = () => {
             <div>
               <h3 className="text-xl font-bold text-white">Engineering Walkthrough</h3>
               <p className="text-sm sm:text-base text-zinc-400 mt-1.5">
-                Verified internship impact, academic foundation at GEC Bhavnagar, and key metrics.
+                Internship experience, academic foundation at GEC Bhavnagar, and key metrics.
               </p>
             </div>
           </div>
 
           {/* Card 4: Live Project Preview + Quick Note Feedback */}
-          <div className="rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-5 sm:p-7 flex flex-col justify-between">
-            <div className="rounded-2xl border border-zinc-800 bg-black/95 p-5 space-y-4 mb-6">
+          <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-3 sm:p-7 flex flex-col justify-between">
+            <div className="rounded-2xl border border-zinc-800 bg-black/95 min-w-0 p-3 sm:p-5 space-y-4 mb-4 sm:mb-6">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-800/80">
                 <span className="font-mono text-xs text-emerald-400">
                   Preview ({previewIdx + 1}/{PROJECTS.length})
@@ -356,7 +354,7 @@ const InteractiveBentoSection = () => {
                     onClick={() =>
                       setPreviewIdx((i) => (i - 1 + PROJECTS.length) % PROJECTS.length)
                     }
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-emerald-500/50 hover:text-white"
+                    className="flex h-11 w-11 sm:h-7 sm:w-7 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-emerald-500/50 hover:text-white"
                   >
                     <ChevronLeft size={14} />
                   </button>
@@ -364,7 +362,7 @@ const InteractiveBentoSection = () => {
                     type="button"
                     aria-label="Next project"
                     onClick={() => setPreviewIdx((i) => (i + 1) % PROJECTS.length)}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-emerald-500/50 hover:text-white"
+                    className="flex h-11 w-11 sm:h-7 sm:w-7 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-emerald-500/50 hover:text-white"
                   >
                     <ChevronRight size={14} />
                   </button>
@@ -372,29 +370,31 @@ const InteractiveBentoSection = () => {
               </div>
 
               <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                   <div>
                     <span className="font-mono text-[11px] text-zinc-500">
-                      {previewProject.category}
+                      {previewProject.categories?.join(' · ') || previewProject.category}
                     </span>
-                    <h4 className="text-lg font-bold text-white">{previewProject.title}</h4>
+                    <h4 className="text-lg font-bold text-white break-words">{previewProject.title}</h4>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
+                    {previewProject.github && (
                     <a
                       href={previewProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="View source on GitHub"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-emerald-500/50 hover:text-emerald-400"
+                      className="flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-emerald-500/50 hover:text-emerald-400"
                     >
                       <Github size={15} />
                     </a>
+                    )}
                     {previewProject.demo && (
                       <a
                         href={previewProject.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-500 px-2.5 font-mono text-[11px] font-semibold text-black hover:bg-emerald-400"
+                        className="inline-flex h-11 sm:h-8 items-center gap-1 rounded-lg bg-emerald-500 px-2.5 font-mono text-[11px] font-semibold text-black hover:bg-emerald-400"
                       >
                         <span>Live</span>
                         <ExternalLink size={12} />
@@ -430,21 +430,21 @@ const InteractiveBentoSection = () => {
                   onChange={(e) => setNoteInput(e.target.value)}
                   placeholder={`Leave feedback or ask about ${previewProject.title.split(':')[0]}...`}
                   aria-label="Quick project feedback"
-                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                  className="w-full min-w-0 bg-transparent text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none"
                 />
                 <div className="flex items-center justify-end gap-2">
                   {noteInput && (
                     <button
                       type="button"
                       onClick={() => setNoteInput('')}
-                      className="rounded-lg px-2.5 py-1 text-xs text-zinc-400 hover:text-white"
+                      className="rounded-lg min-h-[44px] sm:min-h-0 px-2.5 py-1 text-xs text-zinc-400 hover:text-white"
                     >
                       Cancel
                     </button>
                   )}
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-400 transition-colors"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-400 transition-colors"
                   >
                     <Send size={12} />
                     <span>{noteSent ? 'Opening Mail...' : 'Send Note'}</span>
@@ -456,7 +456,7 @@ const InteractiveBentoSection = () => {
             <div>
               <h3 className="text-xl font-bold text-white">Project Feedback &amp; Links</h3>
               <p className="text-sm sm:text-base text-zinc-400 mt-1.5">
-                Step through all 5 shipped builds, open repositories, or send direct feedback.
+                Step through all {PROJECTS.length} projects, open repositories, or send direct feedback.
               </p>
             </div>
           </div>
